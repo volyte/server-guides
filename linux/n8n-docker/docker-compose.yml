@@ -1,0 +1,36 @@
+# n8n behind Caddy with free, auto-renewing HTTPS.
+# Full guide: https://volyte.com/blog/install-n8n-on-vps
+# Change the two lines with n8n.example.com, and the time zone if you are not in India.
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    environment:
+      - N8N_HOST=n8n.example.com
+      - N8N_PROTOCOL=https
+      - N8N_PORT=5678
+      - WEBHOOK_URL=https://n8n.example.com/
+      - N8N_PROXY_HOPS=1
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+      - NODE_ENV=production
+    volumes:
+      - n8n_data:/home/node/.n8n
+    # No "ports:" here on purpose: n8n is only reachable through Caddy, over HTTPS.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  n8n_data:
+  caddy_data:
+  caddy_config:
