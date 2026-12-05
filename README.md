@@ -1,0 +1,33 @@
+# Server Guides by Volyte
+
+Ready-to-use scripts, config files and checklists for setting up a Linux or Windows VPS. Each folder goes with a full step-by-step guide on the [Volyte blog](https://volyte.com/blog), which explains every step in plain English.
+
+Maintained by the Volyte team. We've been building fast, honest hosting for Indian businesses since 2018.
+
+## Guides
+
+| Folder | What it does | Full guide |
+|---|---|---|
+| [`linux/secure-new-vps`](linux/secure-new-vps) | The first security steps on a new Ubuntu or Debian VPS: updates, a sudo user, firewall, Fail2ban, automatic security updates, no root or password login | [Secure Your Linux VPS in 10 Minutes: 8 First Steps](https://volyte.com/blog/secure-linux-vps) |
+| [`linux/n8n-docker`](linux/n8n-docker) | Self-host n8n with Docker Compose behind Caddy, with free HTTPS and a backup script | [How to Install n8n on a VPS (Docker + Free HTTPS)](https://volyte.com/blog/install-n8n-on-vps) |
+| [`windows/iis-website`](windows/iis-website) | Host a website on Windows Server with IIS: one PowerShell script plus an HTTPS redirect `web.config` | [How to Host a Website on Windows VPS with IIS (Free SSL)](https://volyte.com/blog/host-website-windows-vps-iis) |
+| [`dns/point-domain-to-vps`](dns/point-domain-to-vps) | A checklist for pointing your domain to a server without breaking email | [How to Point Your Domain to Your VPS (DNS A Record + Free SSL)](https://volyte.com/blog/point-domain-to-vps) |
+
+## Before you run anything
+
+- **Read the script first.** Every script is short and commented. Don't run code from the internet that you haven't read, including ours.
+- **Take a snapshot** of your server first, so you can roll back if something goes wrong.
+- **Use example values carefully:** replace `example.com`, `n8n.example.com` and `203.0.113.25` with your own domain and IP.
+- Written for Ubuntu 22.04/24.04, Debian 12 and Windows Server 2019/2022/2025.
+
+## Need a server?
+
+[Linux VPS](https://volyte.com/linux-vps) and [Windows VPS](https://volyte.com/windows-vps) from Volyte run on NVMe storage, in Mumbai, Europe or the US, with the same price at renewal. Our team helps 24/7 in Hindi and English.
+
+## Found a mistake?
+
+Open an issue or a pull request. Corrections are welcome.
+
+## Licence
+
+[MIT](LICENSE). Free to use, copy and change.
