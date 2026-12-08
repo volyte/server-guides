@@ -2,7 +2,7 @@
 
 Ready-to-use scripts, config files and checklists for setting up a Linux or Windows VPS. Each folder goes with a full step-by-step guide on the [Volyte blog](https://volyte.com/blog), which explains every step in plain English.
 
-Maintained by the Volyte team. We've been building fast, honest hosting for Indian businesses since 2018.
+Maintained by the Volyte team.
 
 ## Guides
 
