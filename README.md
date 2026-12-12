@@ -14,6 +14,7 @@ Maintained by the Volyte team.
 | [`linux/ollama-open-webui`](linux/ollama-open-webui) | A private AI chatbot for your team: Ollama with open models, Open WebUI in Docker, Nginx and free SSL, with CPU sizing and Ollama kept private | [How to Run Your Own Private AI Chatbot on a VPS (Ollama + Open WebUI)](https://volyte.com/blog/private-ai-chatbot-ollama-vps) |
 | [`windows/iis-website`](windows/iis-website) | Host a website on Windows Server with IIS: one PowerShell script plus an HTTPS redirect `web.config` | [How to Host a Website on Windows VPS with IIS (Free SSL)](https://volyte.com/blog/host-website-windows-vps-iis) |
 | [`windows/ftp-server-iis`](windows/ftp-server-iis) | A secure FTP (FTPS) login for one website folder: FTP role, FTP user, passive ports, firewall, Require SSL, in one PowerShell script | [How to Set Up a Secure FTP Server on a Windows VPS (IIS + FTPS)](https://volyte.com/blog/ftp-server-windows-vps-iis) |
+| [`windows/patch-check`](windows/patch-check) | A read-only check after every Microsoft update: build, last update, last boot, restart pending, IIS and .NET version, with a one-line verdict. Changes nothing. | [Security News, 12 December 2026: Emergency IIS Patch and December Windows Server Updates](https://volyte.com/blog/iis-windows-security-december-2026) |
 | [`dns/point-domain-to-vps`](dns/point-domain-to-vps) | A checklist for pointing your domain to a server without breaking email | [How to Point Your Domain to Your VPS (DNS A Record + Free SSL)](https://volyte.com/blog/point-domain-to-vps) |
 
 ## Before you run anything
