@@ -6,7 +6,7 @@ Written for Ubuntu 22.04 / 24.04, **CPU only (no GPU)**.
 
 ## Which model and how much RAM
 
-4-bit models, as Ollama downloads them by default. RAM includes about 1 GB for Open WebUI plus the OS. Speeds are approximate and depend on the model, prompt length and how many people chat at once.
+4-bit models, as Ollama downloads them by default. RAM includes about 1 GB for Open WebUI plus the OS. Speeds are approximate, for **one person chatting at a time** with Ollama's default settings, and depend on the model and prompt length.
 
 | Model size | Examples | RAM | Approx. speed | Volyte plan |
 |---|---|---|---|---|
@@ -16,6 +16,28 @@ Written for Ubuntu 22.04 / 24.04, **CPU only (no GPU)**.
 | Several users / 2 models | any | 24 GB+ | depends on load | LVPS-4 (12 vCPU, 48 GB) |
 
 70B models are too slow on CPU. Models are 2–9 GB each on disk.
+
+### One user or several at once
+
+When several people chat at the same time, two things change:
+
+- **Memory:** every chat running at the same time keeps its own working memory (the KV cache), and long chats about big documents make it grow fast. RAM use rises with the number of users and the length of the conversations.
+- **Speed:** parallel chats share the same CPU, so each one gets a bit less speed.
+
+For a small team on **LVPS-2**, let Ollama answer two chats side by side and keep the context at its default size. Run `sudo systemctl edit ollama.service` and add these lines in the space it opens, then save:
+
+```ini
+[Service]
+Environment="OLLAMA_NUM_PARALLEL=2"
+Environment="OLLAMA_CONTEXT_LENGTH=4096"
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+```
+
+Raise the context to `8192` only if people need to chat about long documents; you can also set it per model in Open WebUI as **num_ctx** under the model's advanced parameters. If **3 or more people** use it at the same time, or chats are long, move up to **LVPS-3** (8 vCPU, 24 GB).
 
 ## What you need
 
@@ -90,6 +112,7 @@ Your users, chats and settings are kept in the `open-webui` volume.
 
 - [ ] Ollama running, listening on 127.0.0.1 only (no `OLLAMA_HOST=0.0.0.0`)
 - [ ] A model pulled that fits your RAM
+- [ ] For a team: `OLLAMA_NUM_PARALLEL` and `OLLAMA_CONTEXT_LENGTH` set (or a bigger plan for 3+ users at once)
 - [ ] Open WebUI running on 127.0.0.1:8080
 - [ ] Only your SSH port, 80 and 443 open in the firewall
 - [ ] Nginx site enabled, `nginx -t` passes, certificate installed
