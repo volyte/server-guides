@@ -1,0 +1,13 @@
+# Uptime Kuma with Docker Compose. Save in ~/uptime-kuma/compose.yaml, then: docker compose up -d
+# Based on the official compose.yaml (github.com/louislam/uptime-kuma), with one change:
+# the port is published on 127.0.0.1 only, so the dashboard is reachable only through Nginx + HTTPS.
+# (Docker-published ports skip UFW, so never publish 3001 on all interfaces.)
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data        # keep on local disk; NFS is not supported
+    ports:
+      - "127.0.0.1:3001:3001"
