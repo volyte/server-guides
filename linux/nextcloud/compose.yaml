@@ -1,0 +1,21 @@
+# Nextcloud All-in-One (the official Docker install from the Nextcloud project).
+# Based on https://github.com/nextcloud/all-in-one/blob/main/compose.yaml
+# Start:  docker compose up -d
+name: nextcloud-aio
+services:
+  nextcloud-aio-mastercontainer:
+    image: ghcr.io/nextcloud-releases/all-in-one:latest
+    init: true
+    restart: always
+    container_name: nextcloud-aio-mastercontainer   # do not rename
+    volumes:
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config   # do not rename
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    network_mode: bridge
+    ports:
+      - "80:80"
+      - "127.0.0.1:8080:8080"   # admin page: reachable only through an SSH tunnel
+
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer   # do not rename
